@@ -420,10 +420,11 @@ const styles = `
 
   @media (max-width: 900px) {
     .nav { padding: 0 20px; }
-    .nav-links { display: none; }
+    .nav-links { gap: 0; }
+    .nav-links li:not(:last-child) { display: none; }
     .hero { padding: 80px 24px 60px; }
     .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-    .hero-card { display: none; }
+    .hero-card { padding: 28px 24px; }
     .section { padding: 64px 24px; }
     .who-header { grid-template-columns: 1fr; gap: 20px; }
     .industries { grid-template-columns: 1fr 1fr; }

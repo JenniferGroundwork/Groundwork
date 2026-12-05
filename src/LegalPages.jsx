@@ -16,7 +16,7 @@ export function PrivacyPage() {
   return (
     <main style={wrap}>
       <h1 style={h1}>Privacy Policy</h1>
-      <p style={updated}>Last updated: November 2026</p>
+      <p style={updated}>Last updated: December 2026</p>
 
       <p style={p}>Groundwork Consult is an operations consulting business based in Ontario, Canada. This policy explains what we collect through this website and what we do with it. We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
 
@@ -31,7 +31,7 @@ export function PrivacyPage() {
       <p style={p}>To send you your results, to follow up about a potential engagement, and to reply when you contact us. We don't sell your information and we don't add you to a mailing list without asking.</p>
 
       <h2 style={h2}>Who else handles it</h2>
-      <p style={p}>We rely on a few service providers to run this site: Vercel (website hosting and analytics), EmailJS (sending assessment results), Koalendar (call booking), and Google Fonts (typefaces). Some of these providers store data outside Canada, including in the United States, where it may be subject to local laws.</p>
+      <p style={p}>We rely on a few service providers to run this site: Vercel (website hosting and analytics), EmailJS (sending assessment results), Koalendar (call booking), Google Meet (video calls), and Google Fonts (typefaces). Some of these providers store data outside Canada, including in the United States, where it may be subject to local laws.</p>
 
       <h2 style={h2}>How long we keep it</h2>
       <p style={p}>We keep enquiry information only as long as it's useful for following up. If you become a client, we keep engagement records as long as needed for business and tax purposes.</p>
