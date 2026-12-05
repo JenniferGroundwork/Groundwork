@@ -418,6 +418,18 @@ const styles = `
   }
   .footer-legal a:hover { color: ${IVORY}; }
 
+  .faq { background: ${IVORY}; }
+  .faq-inner { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid rgba(107,79,58,0.15); padding: 18px 0; }
+  .faq-item summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px;
+    font-size: 16px; font-weight: 600; color: ${DARK_GREEN};
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; color: ${MOCHA}; font-size: 20px; line-height: 1; }
+  .faq-item[open] summary::after { content: '\\2212'; }
+  .faq-item p { font-size: 15px; line-height: 1.65; color: ${TEXT_MID}; margin-top: 12px; }
+
   @media (max-width: 900px) {
     .nav { padding: 0 20px; }
     .nav-links { gap: 0; }
@@ -477,6 +489,21 @@ function LogoMark({ size = 34, bg = IVORY, fg = MOCHA }) {
     </div>
   );
 }
+
+// FAQ content. The FAQ section also turns this into FAQPage structured data for search engines.
+const FAQS = [
+  ["What does it cost?", "Every build is scoped and priced on its own after we talk, so you only pay for what you need. You'll get the price in writing, in CAD, before anything starts. A 50% deposit is due when we start and the balance at handoff, by e-Transfer."],
+  ["What happens after the discovery call?", "I come back to you with a written outline: what I heard, where I think we should go, and a draft of what the finished pieces will look like, so you have something real to look through. Take your time with it. For larger or more complex operations, a Systems Walkthrough may come first."],
+  ["Can the scope change once we start?", "Sometimes. As I learn more about how your business runs, I may find something that changes the plan. If that happens, I'll tell you, and nothing gets added to the scope or the price unless you agree to it in writing first."],
+  ["What if I already have some of this set up?", "Then I won't build it again. If something is already working, it comes out of the scope and the price drops to match."],
+  ["Can I choose when the build happens?", "Yes. We'll pick dates that work around your schedule and your team, like before someone returns from leave or ahead of a busy season."],
+  ["How much of my time does it take?", "Usually about two hours over the whole build: a short kickoff, then a session to review drafts and test everything together."],
+  ["Do I need to buy new software?", "No. I build inside the tools you already use. If something new would help, I'll tell you, and you decide."],
+  ["Do you need access to my client information?", "No. I work from a test client and temporary access, and sensitive client details stay in your system. I sign a confidentiality agreement before we start."],
+  ["Will my team know how to use it?", "Yes. Handoff includes a walkthrough for you and your team, recorded for anyone who can't be there, plus a written guide so everyone follows the same steps."],
+  ["Does anything go live without my approval?", "No. You review and approve everything first."],
+  ["What happens after the build?", "You own all of it. You get 14 days of email support, and if anything doesn't work as described, I fix it at no cost."],
+];
 
 export default function GroundworkHome() {
   const [scrolled, setScrolled] = useState(false);
@@ -775,6 +802,24 @@ export default function GroundworkHome() {
         </div>
       </section>
 
+      <section id="faq" className="section faq">
+        <div className="section-inner faq-inner">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="how-h2" style={{ marginBottom: 32 }}>Questions worth asking.</h2>
+          {FAQS.map(([q, a]) => (
+            <details key={q} className="faq-item">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          }) }} />
+        </div>
+      </section>
+
       <section id="contact" className="cta-section">
         <div className="cta-inner">
           <div>
@@ -835,6 +880,7 @@ export default function GroundworkHome() {
               <p className="footer-col-label">Company</p>
               <ul className="footer-links">
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="/tools">Tools</a></li>
               </ul>
             </div>
