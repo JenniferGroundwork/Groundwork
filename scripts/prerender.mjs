@@ -25,7 +25,7 @@ const PAGES = [
     url: "/book",
     out: "book/index.html",
     title: "Book a Discovery Call | Groundwork Consult",
-    description: "Book a free 30-minute discovery call with Groundwork Consult to talk through where your operations are breaking down and whether a fixed-scope build is the right fit.",
+    description: "Book a free 30 to 45 minute discovery call with Groundwork Consult to talk through where your operations are breaking down and whether a fixed-scope build is the right fit.",
   },
   {
     url: "/privacy",

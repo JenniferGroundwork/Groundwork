@@ -637,7 +637,7 @@ export default function GroundworkHome() {
               Most people go into business because they're excellent at the work they do, not because they want to run the back end of a company. If it's just you, or you and a couple of contractors, the SOPs and role clarity that bigger teams need don't apply the same way. Your needs will likely be different: your processes mapped out, the gaps you can't see because you're too close to them found and fixed, and the administrative work that's eating away your time actually handled. Same foundation, built for the size you're at right now.
             </p>
             <p className="foundations-cta-note">
-              Not sure if this is you, or if you need one of the Builds instead? That's exactly what the Systems Walkthrough is for.
+              Not sure if this is you, or if you need one of the Builds instead? That's what the discovery call is for.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
@@ -760,8 +760,8 @@ export default function GroundworkHome() {
           <div className="steps">
             {[
               { num: "01", h3: "Self-Assessment", p: "Start with our free self-assessment. Takes about 15 minutes and gives you an instant scorecard of where things stand." },
-              { num: "02", h3: "Discovery Call", p: "Short and free. We talk through your results, ask about your business, and tell you honestly if we're the right fit." },
-              { num: "03", h3: "Systems Walkthrough", p: "One to a few sessions, depending on your operation. We walk through what's happening, tell you what's broken, and give you a short written list of what we'd build and why." },
+              { num: "02", h3: "Discovery Call", p: "Free, about 30 to 45 minutes. We talk through your results, ask about your business, and tell you honestly if we're the right fit." },
+              { num: "03", h3: "Your Outline", p: "After our call, I'll come back to you with what I heard and where I think we should go, along with a draft of what the finished pieces could look like. If your operation is bigger or more complex, we'll start with a Systems Walkthrough so I'm not guessing." },
               { num: "04", h3: "The Build", p: "If there's a fix worth making, you pick the build that matches. Scoped and priced on its own, with a clear start and a clear end. You own it when we're done." }
             ].map((step) => (
               <div key={step.num} className="step">
@@ -780,10 +780,10 @@ export default function GroundworkHome() {
             <p className="eyebrow eyebrow-light">The Systems Walkthrough</p>
             <h2 className="audit-h2">You already know something's not working. We'll help you name exactly what, and what to do about it.</h2>
             <p className="audit-price-note">
-  This isn't a full audit or a stack of documentation you'll never open. It's one to a few sessions, depending on the size and complexity of your operation, where we go through what's happening together. We won't hand you a recommendation until we're actually clear on what's going on. You'll leave with a clear, honest read on what's working, what's not, and a short written list of what we'd build if you asked us to.
+  For larger or more complex operations, where one conversation can't cover everything, the Systems Walkthrough comes before the outline. It's one to a few sessions where we go through what's actually happening together, and I won't hand you a recommendation until I'm clear on what's going on. You'll leave with an honest read on what's working, what's not, and a short written list of what I'd build if you asked me to.
 </p>
 <p className="audit-price-note">
-  If something on that list is worth fixing, you pick the build. Each one is scoped, priced, and contracted separately, so you're only ever paying for what you actually need.
+  The walkthrough is paid, and the fee comes off any build you book afterward, so you're only paying for the work you actually need. If you're running solo or with a small team, you likely won't need one, and we'll go straight from our call to your outline.
 </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
@@ -826,7 +826,7 @@ export default function GroundworkHome() {
             <p className="eyebrow eyebrow-light">Get Started</p>
             <h2 className="cta-h2">Ready to build<br />the <em>foundation?</em></h2>
             <p className="cta-p">
-              Start with the free self-assessment to see where things stand. From there, a short discovery call helps us figure out if a Systems Walkthrough makes sense for you. Prefer to reach out by email first? That works too.
+              Start with the free self-assessment to see where things stand. From there, a discovery call helps us figure out what you actually need, and I'll follow up with a written outline. If you prefer to reach out through email, follow the link below.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
@@ -837,11 +837,11 @@ export default function GroundworkHome() {
           <div className="cta-card">
             <h3 className="cta-card-title">Here is what a discovery call actually is.</h3>
             {[
-              ["A short call.", "We'll talk through your self-assessment results and your business."],
+              ["About 30 to 45 minutes.", "We'll talk through your self-assessment results and how your business actually runs."],
               ["No pitch.", "We will tell you honestly if we are the right fit. If we're not, we will tell you that too."],
-              ["If there is a fit,", "we book a Systems Walkthrough. You'll get a clear, honest read on what's working and a short list of what we'd build."],
-              ["Every build is fixed scope.", "Priced and contracted on its own, with a defined start and end. If ongoing support makes sense after, we'll talk about what that looks like, but it's never the default."],
-              ["A check-in is available after,", "if you want one. Short, fixed term, no obligation to renew."]
+              ["If there's a fit,", "I'll send you a written outline with what I heard, where I think we should go and a draft of the finished pieces, so you have something real to look through before you decide. Larger operations may start with a Systems Walkthrough."],
+              ["Every build is scoped and priced on its own,", "with a defined start and end. If I learn something along the way that changes the plan, I'll tell you, and nothing changes without your okay in writing."],
+              ["Ongoing support is never the default.", "If it makes sense after the build, we'll talk about what that looks like. A check-in is available too: short, fixed term, no obligation to renew."]
             ].map(([bold, rest]) => (
               <div key={bold} className="cta-point">
                 <div className="cta-point-dot" />
