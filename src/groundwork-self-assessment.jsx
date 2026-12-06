@@ -537,7 +537,7 @@ const priorities = buildPriorities();
 
           {/* CTA */}
           <div style={{ background: MOCHA, borderRadius: 12, padding: "32px", textAlign: "center" }}>
-            <h2 style={{ fontSize: 22, color: IVORY, margin: "0 0 12px", fontFamily: "Georgia, serif" }}>Want help fixing what's broken?</h2>
+            <h2 style={{ fontSize: 22, color: IVORY, margin: "0 0 12px", fontFamily: "Georgia, serif" }}>What's next</h2>
             <p style={{ color: CAMEL, fontSize: 14, margin: "0 0 24px", lineHeight: 1.7 }}>
               If you could use some help fixing what's broken, book a discovery call and we'll talk through your results. I'll follow up with a written outline of build recommendations and/or next steps.
             </p>
