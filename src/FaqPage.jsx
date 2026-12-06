@@ -5,7 +5,7 @@ const LIME_CTA   = "#D4E89A";
 
 // FAQ content. The page also turns this into FAQPage structured data for search engines.
 export const FAQS = [
-  ["What does it cost?", "Every build is scoped and priced on its own after we talk, so you only pay for what you need. You'll get the price in writing, in CAD, before anything starts. A 50% deposit is due when we start and the balance at handoff, by e-Transfer."],
+  ["What does it cost?", "Every build is priced on its own, based on how many pieces we're building and how much setup your tools need. You'll get a fixed price in writing, in CAD, with your outline, before anything starts, and it won't change unless you agree to a change in scope. A 50% deposit is due when we start and the balance at handoff, by e-Transfer."],
   ["What happens after the discovery call?", "I come back to you with a written outline: what I heard, where I think we should go, and a draft of what the finished pieces will look like, so you have something real to look through. Take your time with it. For larger or more complex operations, a Systems Walkthrough may come first."],
   ["Can the scope change once we start?", "Sometimes. As I learn more about how your business runs, I may find something that changes the plan. If that happens, I'll tell you, and nothing gets added to the scope or the price unless you agree to it in writing first."],
   ["What if I already have some of this set up?", "Then I won't build it again. If something is already working, it comes out of the scope and the price drops to match."],
@@ -38,7 +38,7 @@ export function FaqPage() {
         Frequently asked questions
       </h1>
       <p style={{ fontSize: 15, lineHeight: 1.65, color: TEXT_MID, margin: "0 0 24px" }}>
-        How working together goes, what it costs and what to expect.
+        How working together goes and what to expect.
       </p>
       {FAQS.map(([q, a]) => (
         <details key={q} className="faq-page-item">
