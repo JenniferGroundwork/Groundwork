@@ -840,7 +840,7 @@ export default function GroundworkHome() {
               ["Not a sales call -", "I'll take this time to learn more about your business and come back to you with my recommendations, in writing."],
               ["If there's a fit,", "I'll send you a written outline with what I heard, where I think we should go and a draft of the finished pieces, so you have something real to look through before you decide. We can go through it together on a short call, or over email if that's easier for you. Larger operations may start with a Systems Walkthrough."],
               ["Every build is scoped and priced on its own,", "with a defined start and end. If I learn something along the way that changes the plan, I'll tell you, and nothing changes without your okay in writing."],
-              ["Ongoing support is never the default.", "If it makes sense after the build, we'll talk about what that looks like. A check-in is available too: short, fixed term, no obligation to renew."]
+              ["Ongoing retainer is never the default.", "If it makes sense after the build, we'll talk about what future support looks like."]
             ].map(([bold, rest]) => (
               <div key={bold} className="cta-point">
                 <div className="cta-point-dot" />
