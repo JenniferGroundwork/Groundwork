@@ -5,6 +5,7 @@ const AMBER      = "#C8860A";
 const CAMEL      = "#C19A6B";
 const OLIVE      = "#6B7A3C";
 const TEAL       = "#5B7B7A";
+const TEAL_TEXT  = "#4C6968"; // darker teal so small text passes contrast
 const IVORY      = "#F5F0E8";
 const DARK_GREEN = "#2D4537";
 const MID_GREEN  = "#243B2E";
@@ -164,7 +165,7 @@ const styles = `
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: ${TEAL};
+    color: ${TEAL_TEXT};
     margin-bottom: 20px;
   }
   .hero-card-item {
@@ -189,7 +190,7 @@ const styles = `
   .section-inner { max-width: 1200px; margin: 0 auto; }
   .eyebrow {
     font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
-    text-transform: uppercase; color: ${TEAL}; margin-bottom: 16px;
+    text-transform: uppercase; color: ${TEAL_TEXT}; margin-bottom: 16px;
   }
   .eyebrow-light { color: ${CAMEL}; }
 
@@ -233,7 +234,7 @@ const styles = `
   }
   .industry-label {
     font-size: 10px; font-weight: 600; letter-spacing: 0.15em;
-    text-transform: uppercase; color: ${TEAL}; margin-bottom: 8px;
+    text-transform: uppercase; color: ${TEAL_TEXT}; margin-bottom: 8px;
   }
   .industry-h3 {
     font-family: 'Playfair Display', serif;
@@ -410,59 +411,32 @@ const styles = `
     display: flex; justify-content: space-between; align-items: center;
     padding-top: 24px; border-top: 1px solid rgba(245,240,232,0.08);
   }
-  .footer-copy { font-size: 12px; color: rgba(245,240,232,0.3); }
+  .footer-copy { font-size: 12px; color: rgba(245,240,232,0.6); }
   .footer-legal { display: flex; gap: 20px; }
-  .footer-legal button {
-    font-size: 12px; color: rgba(245,240,232,0.3);
-    background: none; border: none; cursor: pointer; padding: 0;
-    font-family: inherit;
+  .footer-legal a {
+    font-size: 12px; color: rgba(245,240,232,0.6); text-decoration: none;
   }
-  .footer-legal button:hover { color: rgba(245,240,232,0.6); }
+  .footer-legal a:hover { color: ${IVORY}; }
 
-  /* Modal styles */
-  .modal-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.55);
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px;
+  .faq { background: ${IVORY}; }
+  .faq-inner { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid rgba(107,79,58,0.15); padding: 18px 0; }
+  .faq-item summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px;
+    font-size: 16px; font-weight: 600; color: ${DARK_GREEN};
   }
-  .modal {
-    background: ${IVORY}; border-radius: 16px;
-    max-width: 600px; width: 100%;
-    max-height: 80vh; overflow-y: auto;
-    padding: 48px 40px 40px;
-    position: relative;
-  }
-  .modal-close {
-    position: absolute; top: 16px; right: 20px;
-    background: none; border: none; cursor: pointer;
-    font-size: 22px; color: ${TEXT_MID}; line-height: 1;
-    padding: 4px 8px;
-  }
-  .modal-close:hover { color: ${TEXT_DARK}; }
-  .modal h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px; font-weight: 700;
-    color: ${DARK_GREEN}; margin-bottom: 8px;
-  }
-  .modal-updated {
-    font-size: 12px; color: ${TEXT_MID}; margin-bottom: 28px;
-  }
-  .modal h3 {
-    font-size: 13px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: ${MOCHA}; margin: 24px 0 8px;
-  }
-  .modal p {
-    font-size: 14px; line-height: 1.7; color: ${TEXT_MID}; margin-bottom: 4px;
-  }
-  .modal a { color: ${MOCHA}; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; color: ${MOCHA}; font-size: 20px; line-height: 1; }
+  .faq-item[open] summary::after { content: '\\2212'; }
+  .faq-item p { font-size: 15px; line-height: 1.65; color: ${TEXT_MID}; margin-top: 12px; }
 
   @media (max-width: 900px) {
     .nav { padding: 0 20px; }
-    .nav-links { display: none; }
+    .nav-links { gap: 0; }
+    .nav-links li:not(:last-child) { display: none; }
     .hero { padding: 80px 24px 60px; }
     .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-    .hero-card { display: none; }
+    .hero-card { padding: 28px 24px; }
     .section { padding: 64px 24px; }
     .who-header { grid-template-columns: 1fr; gap: 20px; }
     .industries { grid-template-columns: 1fr 1fr; }
@@ -485,7 +459,6 @@ const styles = `
     .footer-brand { text-align: center; }
     .footer-brand a { justify-content: center; }
     .footer-brand small { text-align: center; }
-    .modal { padding: 40px 24px 32px; }
   }
 `;
 
@@ -517,81 +490,23 @@ function LogoMark({ size = 34, bg = IVORY, fg = MOCHA }) {
   );
 }
 
-function Modal({ title, onClose, children }) {
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
-  return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">&times;</button>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function PrivacyModal({ onClose }) {
-  return (
-    <Modal onClose={onClose}>
-      <h2>Privacy Policy</h2>
-      <p className="modal-updated">Last updated: January 2026</p>
-
-      <h3>What we collect</h3>
-      <p>When you use the self-assessment or book a discovery call, we collect the information you provide directly - your name, email address, and your responses to the assessment or intake questions.</p>
-
-      <h3>How we use it</h3>
-      <p>We use your information to send you your assessment results, follow up about a potential engagement, and communicate with you about our services. We don't sell your data, and we don't share it with third parties except the tools we use to operate (EmailJS for email delivery, Koalendar for scheduling, Zoom for calls).</p>
-
-      <h3>Data storage</h3>
-      <p>Your information is stored and processed in accordance with the practices of the third-party tools listed above. We retain client engagement records for our own business records as required.</p>
-
-      <h3>Your rights</h3>
-      <p>You can ask us to delete your information at any time by emailing <a href="mailto:jennifer@groundworkconsult.ca">jennifer@groundworkconsult.ca</a>. We'll respond within a reasonable timeframe.</p>
-
-      <h3>Contact</h3>
-      <p>Questions? Reach us at <a href="mailto:jennifer@groundworkconsult.ca">jennifer@groundworkconsult.ca</a>.</p>
-    </Modal>
-  );
-}
-
-function TermsModal({ onClose }) {
-  return (
-    <Modal onClose={onClose}>
-      <h2>Terms of Use</h2>
-      <p className="modal-updated">Last updated: January 2026</p>
-
-      <h3>Who we are</h3>
-      <p>Groundwork Consult is an operations consulting business based in Ontario, Canada, serving clients across Canada and the United States.</p>
-
-      <h3>Using this site</h3>
-      <p>This website is for informational purposes. The content here - including the self-assessment - is provided as a general resource and does not constitute professional business, legal, or financial advice.</p>
-
-      <h3>Engagements</h3>
-      <p>Any paid work with Groundwork Consult is governed by a separate written agreement signed before work begins. Nothing on this site creates a consulting relationship or obligation on either side.</p>
-
-      <h3>Intellectual property</h3>
-      <p>The content on this site, including the self-assessment tool and all written copy, belongs to Groundwork Consult. Please don't reproduce or redistribute it without permission.</p>
-
-      <h3>Limitation of liability</h3>
-      <p>We do our best to keep information accurate and current, but we make no warranties about the completeness or suitability of anything on this site for your specific situation.</p>
-
-      <h3>Contact</h3>
-      <p>Questions? Reach us at <a href="mailto:jennifer@groundworkconsult.ca">jennifer@groundworkconsult.ca</a>.</p>
-    </Modal>
-  );
-}
+// FAQ content. The FAQ section also turns this into FAQPage structured data for search engines.
+const FAQS = [
+  ["What does it cost?", "Every build is scoped and priced on its own after we talk, so you only pay for what you need. You'll get the price in writing, in CAD, before anything starts. A 50% deposit is due when we start and the balance at handoff, by e-Transfer."],
+  ["What happens after the discovery call?", "I come back to you with a written outline: what I heard, where I think we should go, and a draft of what the finished pieces will look like, so you have something real to look through. Take your time with it. For larger or more complex operations, a Systems Walkthrough may come first."],
+  ["Can the scope change once we start?", "Sometimes. As I learn more about how your business runs, I may find something that changes the plan. If that happens, I'll tell you, and nothing gets added to the scope or the price unless you agree to it in writing first."],
+  ["What if I already have some of this set up?", "Then I won't build it again. If something is already working, it comes out of the scope and the price drops to match."],
+  ["Can I choose when the build happens?", "Yes. We'll pick dates that work around your schedule and your team, like before someone returns from leave or ahead of a busy season."],
+  ["How much of my time does it take?", "Usually about two hours over the whole build: a short kickoff, then a session to review drafts and test everything together."],
+  ["Do I need to buy new software?", "No. I build inside the tools you already use. If something new would help, I'll tell you, and you decide."],
+  ["Do you need access to my client information?", "No. I work from a test client and temporary access, and sensitive client details stay in your system. I sign a confidentiality agreement before we start."],
+  ["Will my team know how to use it?", "Yes. Handoff includes a walkthrough for you and your team, recorded for anyone who can't be there, plus a written guide so everyone follows the same steps."],
+  ["Does anything go live without my approval?", "No. You review and approve everything first."],
+  ["What happens after the build?", "You own all of it. You get 14 days of email support, and if anything doesn't work as described, I fix it at no cost."],
+];
 
 export default function GroundworkHome() {
   const [scrolled, setScrolled] = useState(false);
-  const [modal, setModal] = useState(null); // null | "privacy" | "terms"
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -604,13 +519,13 @@ export default function GroundworkHome() {
       icon: icons.trades,
       label: "Trades",
       h3: "Jobs get done, but only because the right person shows up.",
-      p: "Electrical, plumbing, HVAC, roofing, construction. We build the playbooks your crew can actually follow, even on the days you're not on site."
+      p: "Electrical, plumbing, HVAC, roofing, construction. I build playbooks your crew can follow, even on the days you're not on site."
     },
     {
       icon: icons.wellness,
       label: "Wellness & Health Services",
       h3: "The practice runs on the practitioner. Growth means either burning out or turning clients away.",
-      p: "Therapists, doulas, lactation consultants, clinics, studios. We help you build a business that outlasts any single provider's calendar."
+      p: "Therapists, doulas, lactation consultants, clinics, studios. I help you set things up so the practice doesn't depend on any one provider's calendar."
     },
     {
       icon: icons.serviceBased,
@@ -624,8 +539,6 @@ export default function GroundworkHome() {
     <>
       <style>{styles}</style>
 
-      {modal === "privacy" && <PrivacyModal onClose={() => setModal(null)} />}
-      {modal === "terms" && <TermsModal onClose={() => setModal(null)} />}
 
       <nav className="nav" style={{ boxShadow: scrolled ? "0 1px 20px rgba(0,0,0,0.25)" : "none" }}>
         <a href="/" className="nav-logo">
@@ -651,8 +564,7 @@ export default function GroundworkHome() {
               on systems.
             </h1>
             <p className="hero-sub">
-              We work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. That shows up most often in trades, wellness and health services, and other client-facing operations - anywhere that the schedule, administration and operations run through one person's head. We come in, build the foundation from the ground up, and hand it back.<br />
-              Fixed scope: We're not taking over, we're preparing you to keep moving forward.
+              I work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. It shows up most often in trades, wellness and health services and other client-facing businesses; anywhere the schedule, the admin and the day-to-day run through one person's head. I build the foundation with you, from the ground up, and hand it back so you can keep moving forward on your own.
             </p>
             <div className="hero-actions">
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
@@ -665,29 +577,29 @@ export default function GroundworkHome() {
             <div className="hero-card-item">
               <div className="hero-card-dot" />
               <div className="hero-card-text">
-                <strong>A defined scope, a clear price</strong>
-                <span>You know exactly what you are getting before we start. No surprises mid-engagement.</span>
+                <strong>Scope and price in writing</strong>
+                <span>You'll know what you're getting and what it costs before anything starts.</span>
               </div>
             </div>
             <div className="hero-card-item">
               <div className="hero-card-dot" />
               <div className="hero-card-text">
-                <strong>Deliverables you can actually use</strong>
-                <span>SOPs, process maps, and automations built for how the work really gets done.</span>
+                <strong>Things you'll use day to day</strong>
+                <span>SOPs, process maps and automations built for how the work really gets done.</span>
               </div>
             </div>
             <div className="hero-card-item">
               <div className="hero-card-dot" />
               <div className="hero-card-text">
-                <strong>Remote-first</strong>
-                <span>Based in Ontario. On-site when it matters. Serving Canada and the US.</span>
+                <strong>Remote or on-site</strong>
+                <span>Based in Ontario, working with clients across Canada and the US, and on-site when it helps.</span>
               </div>
             </div>
             <div className="hero-card-item">
               <div className="hero-card-dot" />
               <div className="hero-card-text">
                 <strong>You own everything</strong>
-                <span>No lock-in. No ongoing fees. We build it, hand it over, and it is yours.</span>
+                <span>Once it's built and handed over, it's yours, with no ongoing fees or contract keeping you tied to me.</span>
               </div>
             </div>
           </div>
@@ -719,12 +631,12 @@ export default function GroundworkHome() {
         <div className="foundations-inner">
           <div>
             <p className="eyebrow eyebrow-light">Just You, or You Plus a Few</p>
-            <h2 className="foundations-h2">You didn't start your business to become its accountant, office manager, and IT department. But out of necessity, you're wearing all the hats.</h2>
+            <h2 className="foundations-h2">You started your business to do the work you're good at, and somewhere along the way you also became its accountant, office manager and IT department.</h2>
             <p className="foundations-p">
-              Most people go into business because they're excellent at the work they do, not because they want to run the back end of a company. If it's just you, or you and a couple of contractors, the SOPs and role clarity that bigger teams need don't apply the same way. Your needs will likely be different: your processes mapped out, the gaps you can't see because you're too close to them found and fixed, and the administrative work that's eating away your time actually handled. Same foundation, built for the size you're at right now.
+              Most people go into business because they're excellent at what they do, and running the back end of a company was never part of the plan. If it's just you, or you and a couple of contractors, the SOPs and role clarity that bigger teams need don't apply the same way. Your needs will likely be different: your processes mapped out, the gaps you can't see because you're too close to them found and fixed, and the administrative work that's eating away your time actually handled.
             </p>
             <p className="foundations-cta-note">
-              Not sure if this is you, or if you need one of the Builds instead? That's exactly what the Systems Walkthrough is for.
+              If you're not sure whether this is you or whether one of the Builds fits better, we can figure that out together on a discovery call.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
@@ -753,11 +665,11 @@ export default function GroundworkHome() {
           <div className="who-header">
             <div>
               <p className="eyebrow">Who We Help</p>
-              <h2 className="who-h2">Owning a business should mean having options. When it only works because you're in the room, you haven't built freedom yet - you've built yourself a job.</h2>
+              <h2 className="who-h2">Owning a business should give you options, and that's hard to come by when everything only works because you're in the room.</h2>
             </div>
             <div>
               <p className="who-desc">
-                Maybe some of your processes are written down. Maybe you've got a system that mostly works, or a contractor who can handle things without you walking them through it every time. That's real progress. At the same time, it still doesn't mean the business can run without you. Sometimes the process exists but you're the only one who actually follows it. Sometimes the fix isn't more structure, it's getting what's in your head out of it, so it's not resting entirely on your memory. The real question isn't whether you've done some of the groundwork to set yourself up for success. It's whether your business keeps operating when you step away, or if your time off means returning to an overfilled inbox and a week of catch-up.
+                Maybe some of your processes are written down. Maybe you've got a system that mostly works, or a contractor who can handle things without you walking them through it every time. That's real progress. At the same time, it still doesn't mean the business can run without you. Sometimes the process exists but you're the only one who actually follows it. Sometimes the fix is simply getting what's in your head out of it, so the business isn't resting entirely on your memory. What I'd want to know is whether your business keeps running when you step away, or whether time off means coming back to an overfilled inbox and a week of catch-up.
               </p>
             </div>
           </div>
@@ -780,7 +692,7 @@ export default function GroundworkHome() {
             <p className="eyebrow eyebrow-light">The Builds</p>
             <h2 className="services-h2">Four ways to fix <em>what's not working.</em></h2>
             <p className="services-desc">
-              Every build is scoped and priced on its own. No bundles, no add-ons you didn't ask for. You choose what your business needs right now, and that's what we build.
+              Every build is scoped and priced on its own, without bundles or add-ons you didn't ask for, so you choose what your business needs right now and that's what I build.
             </p>
             <p className="services-desc" style={{ marginTop: 16 }}>
               Running solo, or with a contractor or two? Foundations Build (above) is likely the better starting point. These four are built for businesses with a team to hand things off to.
@@ -791,31 +703,31 @@ export default function GroundworkHome() {
               {
                 num: "01",
                 h3: "SOP & Handoff Build",
-                p: "The processes that only work because you're the one doing them, and the gaps in them you can't see from the inside. We find what's missing, not just what's already there, and document the core processes you tell us matter most.",
+                p: "The processes that only work because you're the one doing them, and the gaps in them you can't see from the inside. I look for what's missing as well as what's already there, and document the core processes you tell me matter most.",
                 bullets: ["SOPs for the processes you define", "Written for the person doing the job", "Clear enough to hand off tomorrow", "Team training and updates may be scoped separately"],
-                next: "Once the gaps are found and the process is documented, the next question is usually who owns it. That's the Job Description & Role Clarity Build."
+                next: "Once the process is documented, the next question is usually who owns it, which is where Role Clarity comes in."
               },
               {
                 num: "02",
                 h3: "Job Description & Role Clarity Build",
-                p: "When two people think they own the same task (or nobody thinks they own it), that's a role clarity problem, not a people problem. We write clear job descriptions for the roles you need defined.",
+                p: "When two people think they own the same task, or nobody thinks they own it, it usually comes down to roles that were never clearly defined. I write job descriptions for the roles you need, based on how the work happens day to day.",
                 bullets: ["Written JDs for defined roles", "Clear ownership, no overlap", "Built from how the role actually works", "Hiring and onboarding may be scoped separately"],
-                next: "Once roles are clear, the next gap that usually shows up is the client-facing side. That's the Client Journey Build."
+                next: ""
               },
               {
                 num: "03",
                 h3: "Client Journey & Onboarding Build",
-                p: "From first contact to first invoice, we map what actually happens and build the onboarding around it, using the tools you already have.",
+                p: "From first contact to first invoice, I map what happens and build the onboarding around it, using the tools you already have.",
                 bullets: ["Full client journey mapped", "Onboarding built in your existing tools", "Consistent experience, every client", "New software purchases may be scoped separately"],
-                next: "Once the journey is mapped, the repetitive parts of it are usually worth automating. That's the Backend & Automation Setup."
+                next: ""
               },
               {
                 num: "04",
                 h3: "Backend & Automation Setup",
-                p: "The tools you're already paying for, actually talking to each other. We connect and automate what you have so your team stops doing by hand what software should be doing for them.",
-                bullets: ["Connects and automates existing tools", "Built around your current stack", "Fewer manual handoffs, fewer dropped balls", "Full migrations and new integrations may be scoped separately"],
-                next: "Automations only hold if the process behind them is documented. If that's not in place, we'll flag it and see what could help your team.",
-                scopeNote: "If something's outside the scope of what we're building together, we'll tell you. If we know someone who's good for it, we'll point you their way."
+                p: "I connect the tools you're already paying for wherever they're able to work together, so your team stops doing by hand what software can handle. If two tools can't connect, I'll tell you up front and suggest what can work instead.",
+                bullets: ["Connects your existing tools where they support it", "Built around your current stack", "Less manual work passed between people", "Full migrations and new integrations may be scoped separately"],
+                next: "Automations only hold if the process behind them is documented. If that's not in place, I'll flag it and we'll figure out what could help your team.",
+                scopeNote: "If something's outside what we're building together, I'll tell you, and if I know someone who's good for it, I'll point you their way."
               }
             ].map((svc) => (
               <div key={svc.h3} className="service-card">
@@ -825,7 +737,7 @@ export default function GroundworkHome() {
                 <ul className="service-list">
                   {svc.bullets.map(b => <li key={b}>{b}</li>)}
                 </ul>
-                <p className="service-next">{svc.next}</p>
+                {svc.next && <p className="service-next">{svc.next}</p>}
                 {svc.scopeNote && <p className="service-next" style={{ marginTop: 10 }}>{svc.scopeNote}</p>}
               </div>
             ))}
@@ -838,18 +750,18 @@ export default function GroundworkHome() {
           <div className="how-header">
             <div>
               <p className="eyebrow">How It Works</p>
-              <h2 className="how-h2">Fixed scope. Clear deliverables. No surprises.</h2>
+              <h2 className="how-h2">From first call to handoff</h2>
             </div>
             <p className="how-desc">
-              Every engagement has a defined start and a defined end, but what we build stays. You know what it costs before we begin, and when we are done, your team can run it without us.
+              Every build has a start date and an end date, and what we build stays with you. You'll know what it costs before we begin, and once it's handed over, you and your team can run it without me.
             </p>
           </div>
           <div className="steps">
             {[
-              { num: "01", h3: "Self-Assessment", p: "Start with our free self-assessment. Takes about 15 minutes and gives you an instant scorecard of where things stand." },
-              { num: "02", h3: "Discovery Call", p: "Short and free. We talk through your results, ask about your business, and tell you honestly if we're the right fit." },
-              { num: "03", h3: "Systems Walkthrough", p: "One to a few sessions, depending on your operation. We walk through what's happening, tell you what's broken, and give you a short written list of what we'd build and why." },
-              { num: "04", h3: "The Build", p: "If there's a fix worth making, you pick the build that matches. Scoped and priced on its own, with a clear start and a clear end. You own it when we're done." }
+              { num: "01", h3: "Self-Assessment", p: "Start with the free self-assessment. It takes about 15 minutes and gives you a scorecard of where things stand right away." },
+              { num: "02", h3: "Discovery Call", p: "Free, about 30 to 45 minutes. We talk through your results and how your business runs, and I'll tell you honestly if I think I can help in a meaningful way." },
+              { num: "03", h3: "Your Outline", p: "After our call, I'll come back to you with what I heard and where I think we should go, along with a draft of what the finished pieces could look like. If your operation is bigger or more complex, we'll start with a Systems Walkthrough so I'm not guessing." },
+              { num: "04", h3: "The Build", p: "If there's a fix worth making, you choose the build that fits. Builds are scoped and priced on their own, and are yours once they're handed over." }
             ].map((step) => (
               <div key={step.num} className="step">
                 <div className="step-num">{step.num}</div>
@@ -865,12 +777,12 @@ export default function GroundworkHome() {
         <div className="audit-inner">
           <div>
             <p className="eyebrow eyebrow-light">The Systems Walkthrough</p>
-            <h2 className="audit-h2">You already know something's not working. We'll help you name exactly what, and what to do about it.</h2>
+            <h2 className="audit-h2">You already know something's not working - I'll help you name what it is and what to do about it.</h2>
             <p className="audit-price-note">
-  This isn't a full audit or a stack of documentation you'll never open. It's one to a few sessions, depending on the size and complexity of your operation, where we go through what's happening together. We won't hand you a recommendation until we're actually clear on what's going on. You'll leave with a clear, honest read on what's working, what's not, and a short written list of what we'd build if you asked us to.
+  For larger or more complex operations, where one conversation can't cover everything, the Systems Walkthrough comes before the outline. It's one to a few sessions where we go through what's happening together, and I won't hand you a recommendation until I'm clear on what's going on. You'll leave with an honest read on what's working, what's not, and a short written list of what I'd build if you asked me to.
 </p>
 <p className="audit-price-note">
-  If something on that list is worth fixing, you pick the build. Each one is scoped, priced, and contracted separately, so you're only ever paying for what you actually need.
+  The walkthrough is paid, and the fee comes off any build you book afterward, so you're only paying for the work you need. If you're running solo or with a small team, you likely won't need one, and we'll go straight from our call to your outline.
 </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
@@ -878,7 +790,7 @@ export default function GroundworkHome() {
             </div>
           </div>
           <div className="audit-card">
-            <p className="audit-card-title">What we look at</p>
+            <p className="audit-card-title">What I look at</p>
             {["Systems & Tools", "Data & Documentation", "Roles & Ownership", "Communication & Handoffs", "Client & Customer Experience", "Capacity & Workload", "Owner Dependency"].map(area => (
               <div key={area} className="audit-detail">
                 <div className="audit-detail-dot" />
@@ -889,13 +801,31 @@ export default function GroundworkHome() {
         </div>
       </section>
 
+      <section id="faq" className="section faq">
+        <div className="section-inner faq-inner">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="how-h2" style={{ marginBottom: 32 }}>Questions worth asking.</h2>
+          {FAQS.map(([q, a]) => (
+            <details key={q} className="faq-item">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          }) }} />
+        </div>
+      </section>
+
       <section id="contact" className="cta-section">
         <div className="cta-inner">
           <div>
             <p className="eyebrow eyebrow-light">Get Started</p>
             <h2 className="cta-h2">Ready to build<br />the <em>foundation?</em></h2>
             <p className="cta-p">
-              Start with the free self-assessment to see where things stand. From there, a short discovery call helps us figure out if a Systems Walkthrough makes sense for you. Prefer to reach out by email first? That works too.
+              Start with the free self-assessment to see where things stand. From there, a discovery call helps us figure out what you need, and I'll follow up with a written outline. If you prefer to reach out through email, follow the link below.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
@@ -904,13 +834,13 @@ export default function GroundworkHome() {
             </div>
           </div>
           <div className="cta-card">
-            <h3 className="cta-card-title">Here is what a discovery call actually is.</h3>
+            <h3 className="cta-card-title">What to expect from a discovery call</h3>
             {[
-              ["A short call.", "We'll talk through your self-assessment results and your business."],
-              ["No pitch.", "We will tell you honestly if we are the right fit. If we're not, we will tell you that too."],
-              ["If there is a fit,", "we book a Systems Walkthrough. You'll get a clear, honest read on what's working and a short list of what we'd build."],
-              ["Every build is fixed scope.", "Priced and contracted on its own, with a defined start and end. If ongoing support makes sense after, we'll talk about what that looks like, but it's never the default."],
-              ["A check-in is available after,", "if you want one. Short, fixed term, no obligation to renew."]
+              ["About 30 to 45 minutes.", "We'll talk through your self-assessment results and how your business runs."],
+              ["Not a sales call -", "I'll take this time to learn more about your business and come back to you with my recommendations, in writing."],
+              ["If there's a fit,", "I'll send you a written outline with what I heard, where I think we should go and a draft of the finished pieces, so you have something real to look through before you decide. We can go through it together on a short call, or over email if that's easier for you. Larger operations may start with a Systems Walkthrough."],
+              ["Every build is scoped and priced on its own,", "with a defined start and end. If I learn something along the way that changes the plan, I'll tell you, and nothing changes without your okay in writing."],
+              ["Ongoing support is never the default.", "If it makes sense after the build, we'll talk about what that looks like. A check-in is available too: short, fixed term, no obligation to renew."]
             ].map(([bold, rest]) => (
               <div key={bold} className="cta-point">
                 <div className="cta-point-dot" />
@@ -918,8 +848,7 @@ export default function GroundworkHome() {
               </div>
             ))}
             <hr className="cta-divider" />
-            <p className="cta-contact" style={{ marginBottom: 6, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "#999" }}>Based in Canada</p>
-            <p className="cta-contact">Serving clients across Canada and the US. Remote-first. On-site when it matters.</p>
+            <p className="cta-contact">Based in Ontario and working with clients across Canada and the US, remotely or on-site when it helps.</p>
           </div>
         </div>
       </section>
@@ -949,6 +878,7 @@ export default function GroundworkHome() {
               <p className="footer-col-label">Company</p>
               <ul className="footer-links">
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="/tools">Tools</a></li>
               </ul>
             </div>
@@ -961,8 +891,8 @@ export default function GroundworkHome() {
           <div className="footer-bottom">
             <p className="footer-copy">&copy; 2026 Groundwork Consult. All rights reserved.</p>
             <div className="footer-legal">
-              <button onClick={() => setModal("privacy")}>Privacy</button>
-              <button onClick={() => setModal("terms")}>Terms</button>
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
             </div>
           </div>
         </div>
