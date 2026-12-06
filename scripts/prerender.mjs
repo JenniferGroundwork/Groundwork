@@ -28,6 +28,12 @@ const PAGES = [
     description: "Book a free 30 to 45 minute discovery call with Groundwork Consult to talk through where your operations are breaking down and whether a fixed-scope build is the right fit.",
   },
   {
+    url: "/faq",
+    out: "faq/index.html",
+    title: "FAQ | Groundwork Consult",
+    description: "What a build with Groundwork Consult costs, how long it takes, how much of your time it needs and what happens after handoff.",
+  },
+  {
     url: "/privacy",
     out: "privacy/index.html",
     title: "Privacy Policy | Groundwork Consult",

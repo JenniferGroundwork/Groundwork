@@ -11,6 +11,7 @@ const OpsPlaybook  = lazy(() => import("./groundwork-ops-playbook"));
 const SOPLibrary   = lazy(() => import("./groundwork-sop-library"));
 const AIStarterKit = lazy(() => import("./groundwork-ai-starter-kit"));
 import { PrivacyPage, TermsPage } from "./LegalPages";
+import { FaqPage } from "./FaqPage";
 
 const MOCHA      = "#6B4F3A";
 const CAMEL      = "#C19A6B";
@@ -194,6 +195,7 @@ export default function App() {
       <Route path="/"                 element={<Home />} />
       <Route path="/book"             element={<BookingRoute />} />
       <Route path="/self-assessment"  element={<SelfAssessmentRoute />} />
+      <Route path="/faq"              element={<LegalRoute><FaqPage /></LegalRoute>} />
       <Route path="/privacy"          element={<LegalRoute><PrivacyPage /></LegalRoute>} />
       <Route path="/terms"            element={<LegalRoute><TermsPage /></LegalRoute>} />
       <Route path="/tools"            element={<ToolsIndex />} />
