@@ -779,10 +779,10 @@ export default function GroundworkHome() {
             <p className="eyebrow eyebrow-light">The Systems Walkthrough</p>
             <h2 className="audit-h2">You already know something's not working - I'll help you name what it is and what to do about it.</h2>
             <p className="audit-price-note">
-  For larger or more complex operations, where one conversation can't cover everything, the Systems Walkthrough comes before the outline. It's one to a few sessions where we go through what's actually happening together, and I won't hand you a recommendation until I'm clear on what's going on. You'll leave with an honest read on what's working, what's not, and a short written list of what I'd build if you asked me to.
+  For larger or more complex operations, where one conversation can't cover everything, the Systems Walkthrough comes before the outline. It's one to a few sessions where we go through what's happening together, and I won't hand you a recommendation until I'm clear on what's going on. You'll leave with an honest read on what's working, what's not, and a short written list of what I'd build if you asked me to.
 </p>
 <p className="audit-price-note">
-  The walkthrough is paid, and the fee comes off any build you book afterward, so you're only paying for the work you actually need. If you're running solo or with a small team, you likely won't need one, and we'll go straight from our call to your outline.
+  The walkthrough is paid, and the fee comes off any build you book afterward, so you're only paying for the work you need. If you're running solo or with a small team, you likely won't need one, and we'll go straight from our call to your outline.
 </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
@@ -825,7 +825,7 @@ export default function GroundworkHome() {
             <p className="eyebrow eyebrow-light">Get Started</p>
             <h2 className="cta-h2">Ready to build<br />the <em>foundation?</em></h2>
             <p className="cta-p">
-              Start with the free self-assessment to see where things stand. From there, a discovery call helps us figure out what you actually need, and I'll follow up with a written outline. If you prefer to reach out through email, follow the link below.
+              Start with the free self-assessment to see where things stand. From there, a discovery call helps us figure out what you need, and I'll follow up with a written outline. If you prefer to reach out through email, follow the link below.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
@@ -836,7 +836,7 @@ export default function GroundworkHome() {
           <div className="cta-card">
             <h3 className="cta-card-title">What to expect from a discovery call</h3>
             {[
-              ["About 30 to 45 minutes.", "We'll talk through your self-assessment results and how your business actually runs."],
+              ["About 30 to 45 minutes.", "We'll talk through your self-assessment results and how your business runs."],
               ["Not a sales call -", "I'll take this time to learn more about your business and come back to you with my recommendations, in writing."],
               ["If there's a fit,", "I'll send you a written outline with what I heard, where I think we should go and a draft of the finished pieces, so you have something real to look through before you decide. We can go through it together on a short call, or over email if that's easier for you. Larger operations may start with a Systems Walkthrough."],
               ["Every build is scoped and priced on its own,", "with a defined start and end. If I learn something along the way that changes the plan, I'll tell you, and nothing changes without your okay in writing."],
