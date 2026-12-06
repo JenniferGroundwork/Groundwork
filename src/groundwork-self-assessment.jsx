@@ -529,7 +529,7 @@ const priorities = buildPriorities();
                   <p role="alert" style={{ fontSize: 13, color: "#C0392B", margin: 0 }}>Something went wrong. Try again or reach out to jennifer@groundworkconsult.ca.</p>
                 )}
                 <p style={{ fontSize: 12, color: CAMEL_TEXT, margin: 0 }}>
-                  We'll only use your email to send your results and follow up if you ask us to. <a href="/privacy" style={{ color: MOCHA }}>Privacy policy</a>
+                  We'll only use your email to send your results and follow up if you ask me to. <a href="/privacy" style={{ color: MOCHA }}>Privacy policy</a>
                 </p>
               </div>
             )}
