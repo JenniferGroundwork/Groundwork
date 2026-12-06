@@ -56,7 +56,7 @@ export default function BookingPage() {
           margin: "0 auto",
           lineHeight: 1.65
         }}>
-          A 30 to 45 minute conversation to understand your business and whether we're the right fit. Come prepared to talk about where things are breaking down, how your team is structured, and what's prompted you to look at this now.
+          A 30 to 45 minute conversation to understand your business and whether I'm the right fit. Come prepared to talk about where things are breaking down, who helps you run things (even if that's just you), and what's prompted you to look at this now.
         </p>
       </div>
 
