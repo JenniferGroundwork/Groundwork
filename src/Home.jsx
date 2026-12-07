@@ -701,7 +701,7 @@ export default function GroundworkHome() {
                 p: "I connect the tools you're already paying for wherever they're able to work together, so your team stops doing by hand what software can handle. If two tools can't connect, I'll tell you up front and suggest what can work instead.",
                 bullets: ["Connects your existing tools where they support it", "Built around your current stack", "Less manual work passed between people", "Full migrations and new integrations may be scoped separately"],
                 next: "Automations only hold if the process behind them is documented. If that's not in place, I'll flag it and we'll figure out what could help your team.",
-                scopeNote: "If something's outside what we're building together, I'll tell you, and if I know someone who's good for it, I'll point you their way."
+                scopeNote: "If something's outside what we're building together, I'll tell you."
               }
             ].map((svc) => (
               <div key={svc.h3} className="service-card">
