@@ -543,7 +543,6 @@ export default function GroundworkHome() {
             <div className="hero-actions">
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
               <a href="/book" className="btn-secondary">Book a Discovery Call</a>
-              <a href="mailto:jennifer@groundworkconsult.ca" className="btn-secondary">Send an Email</a>
             </div>
           </div>
           <div className="hero-card">
@@ -614,7 +613,6 @@ export default function GroundworkHome() {
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
-              <a href="mailto:jennifer@groundworkconsult.ca" className="btn-secondary">Send an Email</a>
             </div>
           </div>
           <div className="foundations-card">
@@ -760,7 +758,6 @@ export default function GroundworkHome() {
 </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <a href="/book" className="btn-primary">Book a Discovery Call &rarr;</a>
-              <a href="mailto:jennifer@groundworkconsult.ca" className="btn-secondary">Send an Email</a>
             </div>
           </div>
           <div className="audit-card">
