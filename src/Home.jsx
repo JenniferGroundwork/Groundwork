@@ -115,7 +115,7 @@ const styles = `
     color: ${IVORY};
     margin-bottom: 24px;
   }
-  .hero-h1 em { font-style: normal; color: ${LIME_CTA}; }
+  .hero-h1 em { font-style: normal; color: inherit; }
   .hero-sub {
     font-size: 17px;
     line-height: 1.65;
@@ -275,7 +275,7 @@ const styles = `
     font-size: clamp(30px, 3.5vw, 46px);
     font-weight: 700; color: ${IVORY}; line-height: 1.15; margin-bottom: 14px;
   }
-  .services-h2 em { font-style: normal; color: ${LIME_CTA}; }
+  .services-h2 em { font-style: normal; color: inherit; }
   .services-desc {
     font-size: 16px; line-height: 1.65;
     color: rgba(245,240,232,0.7); max-width: 520px; margin: 0 auto;
@@ -372,7 +372,7 @@ const styles = `
     font-size: clamp(32px, 4vw, 52px); font-weight: 700;
     color: ${IVORY}; line-height: 1.15; margin-bottom: 20px;
   }
-  .cta-h2 em { font-style: normal; color: ${LIME_CTA}; }
+  .cta-h2 em { font-style: normal; color: inherit; }
   .cta-p { font-size: 16px; line-height: 1.65; color: rgba(245,240,232,0.7); margin-bottom: 36px; }
   .cta-card { background: ${IVORY}; border-radius: 20px; padding: 40px; }
   .cta-card-title {
