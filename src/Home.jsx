@@ -535,7 +535,7 @@ export default function GroundworkHome() {
               When everything runs through you, things get missed.
             </h1>
             <p className="hero-sub">
-              I help you get the business out of your head and into something that can run without you. I work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. It shows up most often in trades, wellness and health services and other client-facing businesses; anywhere the schedule, the admin and the day-to-day all depend on one person. I build the foundation with you, from the ground up, and hand it back so you can keep moving forward on your own.
+              I help you get the business out of your head and into a system that works. I work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. It shows up most often in trades, wellness and health services and other client-facing businesses; anywhere the schedule, the admin and the day-to-day all depend on one person. I build the foundation with you, from the ground up, and hand it back so you can keep moving forward on your own.
             </p>
             <div className="hero-actions">
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
