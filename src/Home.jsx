@@ -703,7 +703,7 @@ export default function GroundworkHome() {
                 num: "05",
                 h3: "AI Assistant Setup",
                 p: "You've probably tried AI once and got a response that didn't make things easier for you. That happens when it knows nothing about your business. I set up an AI assistant around how you actually work, connect it to the tools you already use, and build it for the jobs that drain your workday, like answering inquiries, drafting proposals and following up.",
-                bullets: ["Set up on your own account", "Workflows for your biggest time sinks", "Drafts in your voice, set up to go out automatically or to wait for your approval", "The AI plan you choose is paid directly to the provider"],
+                bullets: ["Set up on your own account", "Workflows for your biggest time sinks", "Drafts in your voice that wait for your approval, until you're ready to let routine replies go out on their own", "The AI plan you choose is paid directly to the provider"],
                 next: "Works for solo owners and teams. We can restrict what the AI model can see and do before it touches your inbox. Your project outline will be explicit in what exactly gets connected and what stays out."
               }
             ].map((svc) => (
