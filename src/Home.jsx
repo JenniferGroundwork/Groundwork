@@ -115,7 +115,7 @@ const styles = `
     color: ${IVORY};
     margin-bottom: 24px;
   }
-  .hero-h1 em { font-style: normal; color: ${LIME_CTA}; }
+  .hero-h1 em { font-style: normal; color: inherit; }
   .hero-sub {
     font-size: 17px;
     line-height: 1.65;
@@ -275,7 +275,7 @@ const styles = `
     font-size: clamp(30px, 3.5vw, 46px);
     font-weight: 700; color: ${IVORY}; line-height: 1.15; margin-bottom: 14px;
   }
-  .services-h2 em { font-style: normal; color: ${LIME_CTA}; }
+  .services-h2 em { font-style: normal; color: inherit; }
   .services-desc {
     font-size: 16px; line-height: 1.65;
     color: rgba(245,240,232,0.7); max-width: 520px; margin: 0 auto;
@@ -372,7 +372,7 @@ const styles = `
     font-size: clamp(32px, 4vw, 52px); font-weight: 700;
     color: ${IVORY}; line-height: 1.15; margin-bottom: 20px;
   }
-  .cta-h2 em { font-style: normal; color: ${LIME_CTA}; }
+  .cta-h2 em { font-style: normal; color: inherit; }
   .cta-p { font-size: 16px; line-height: 1.65; color: rgba(245,240,232,0.7); margin-bottom: 36px; }
   .cta-card { background: ${IVORY}; border-radius: 20px; padding: 40px; }
   .cta-card-title {
@@ -532,13 +532,10 @@ export default function GroundworkHome() {
           <div>
             <p className="hero-eyebrow">Operations Consulting</p>
             <h1 className="hero-h1">
-              Stop relying <br />
-              on <em>memory.</em><br />
-              Start running<br />
-              on systems.
+              When everything runs through you, things get missed.
             </h1>
             <p className="hero-sub">
-              I work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. It shows up most often in trades, wellness and health services and other client-facing businesses; anywhere the schedule, the admin and the day-to-day run through one person's head. I build the foundation with you, from the ground up, and hand it back so you can keep moving forward on your own.
+              I help you get the business out of your head and into a system that works. I work with founder-led businesses when the way they operate isn't keeping up with what they're trying to build. It shows up most often in trades, wellness and health services and other client-facing businesses; anywhere the schedule, the admin and the day-to-day all depend on one person. I build the foundation with you, from the ground up, and hand it back so you can keep moving forward on your own.
             </p>
             <div className="hero-actions">
               <a href="/self-assessment" className="btn-primary">Take the Free Self-Assessment &rarr;</a>
