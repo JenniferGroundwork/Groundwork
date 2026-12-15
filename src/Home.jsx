@@ -281,6 +281,7 @@ const styles = `
     color: rgba(245,240,232,0.7); max-width: 520px; margin: 0 auto;
   }
   .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .service-card-wide { grid-column: 1 / -1; }
   .service-card {
     background: ${MID_GREEN}; border-radius: 16px; padding: 36px 32px;
     border: 1px solid rgba(245,240,232,0.06); position: relative; overflow: hidden;
@@ -659,12 +660,12 @@ export default function GroundworkHome() {
         <div className="section-inner">
           <div className="services-header">
             <p className="eyebrow eyebrow-light">The Builds</p>
-            <h2 className="services-h2">Four ways to fix <em>what's not working.</em></h2>
+            <h2 className="services-h2">Five ways to fix <em>what's not working.</em></h2>
             <p className="services-desc">
               Every build is scoped and priced on its own, without bundles or add-ons you didn't ask for, so you choose what your business needs right now and that's what I build.
             </p>
             <p className="services-desc" style={{ marginTop: 16 }}>
-              Running solo, or with a contractor or two? Foundations Build (above) is likely the better starting point. These four are built for businesses with a team to hand things off to.
+              Running solo, or with a contractor or two? Foundations Build (above) is likely the better starting point. The first four are built for businesses with a team to hand things off to. AI Assistant Setup works either way.
             </p>
           </div>
           <div className="services-grid">
@@ -697,9 +698,16 @@ export default function GroundworkHome() {
                 bullets: ["Connects your existing tools where they support it", "Built around your current stack", "Less manual work passed between people", "Full migrations and new integrations may be scoped separately"],
                 next: "Automations only hold if the process behind them is documented. If that's not in place, I'll flag it and we'll figure out what could help your team.",
                 scopeNote: "If something's outside what we're building together, I'll tell you."
+              },
+              {
+                num: "05",
+                h3: "AI Assistant Setup",
+                p: "You've probably tried AI once and got something generic back. That's because it knew nothing about your business. I set up an AI assistant around how you actually work, connect it to the tools you already use, and build it for the jobs that eat your week, like answering inquiries, drafting proposals and following up.",
+                bullets: ["Set up on your own account", "Workflows for your biggest time sinks", "Drafts in your voice, and you check before anything goes out", "Your AI plan is paid directly to the provider"],
+                next: "Works for solo owners and teams. I lock down what the assistant can see and do before it touches your inbox, and your outline spells out exactly what gets connected and what stays out."
               }
             ].map((svc) => (
-              <div key={svc.h3} className="service-card">
+              <div key={svc.h3} className={svc.num === "05" ? "service-card service-card-wide" : "service-card"}>
                 <div className="service-num">{svc.num}</div>
                 <h3 className="service-h3">{svc.h3}</h3>
                 <p className="service-p">{svc.p}</p>
@@ -823,6 +831,7 @@ export default function GroundworkHome() {
                 <li><a href="#services">Role Clarity</a></li>
                 <li><a href="#services">Client Journey</a></li>
                 <li><a href="#services">Backend & Automation</a></li>
+                <li><a href="#services">AI Assistant Setup</a></li>
               </ul>
             </div>
             <div>
