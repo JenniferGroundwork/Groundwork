@@ -563,7 +563,7 @@ export default function GroundworkHome() {
               <div className="hero-card-dot" />
               <div className="hero-card-text">
                 <strong>Remote or on-site</strong>
-                <span>Based in Ontario, working with clients across Canada and the US, and on-site when it helps.</span>
+                <span>Based in Grey-Bruce, Ontario, working with clients across Canada and the US, and on-site when it helps.</span>
               </div>
             </div>
             <div className="hero-card-item">
@@ -585,7 +585,7 @@ export default function GroundworkHome() {
 <h2 className="who-h2">I've run operations and built the systems that make things work. Now, I build them for my clients.</h2>            </div>
             <div>
               <p className="who-desc">
-                I spent nearly a decade in leadership roles at the University of Toronto, most recently as Assistant Dean, Administration & Operations at St. Michael's College, federated with U of T. I managed an operating budget, built systems and automated workflows from scratch, and ran a team where a documentation gap didn't announce itself. It just sat there until something broke, sometimes days or weeks later, and nobody knew why. That's what I look for now, no matter the size of the business in front of me.
+                I'm Jennifer DuRoss, founder of Groundwork Consult, based in Grey-Bruce, Ontario. I spent nearly a decade in leadership roles at the University of Toronto, most recently as Assistant Dean, Administration & Operations at St. Michael's College, federated with U of T. I managed an operating budget, built systems and automated workflows from scratch, and ran a team where a documentation gap didn't announce itself. It just sat there until something broke, sometimes days or weeks later, and nobody knew why. That's what I look for now, no matter the size of the business in front of me.
               </p>
               <p className="who-desc" style={{ marginTop: 16 }}>
                 I've often been told in my past roles that I'm diplomatic - direct without being harsh. Now, with my own clients, that's how I continue to operate. I care that you and your business are doing well, and I show that by building things that actually work.
@@ -807,7 +807,7 @@ export default function GroundworkHome() {
               </div>
             ))}
             <hr className="cta-divider" />
-            <p className="cta-contact">Based in Ontario and working with clients across Canada and the US, remotely or on-site when it helps.</p>
+            <p className="cta-contact">Based in Grey-Bruce, Ontario and working with clients across Canada and the US, remotely or on-site when it helps.</p>
           </div>
         </div>
       </section>
