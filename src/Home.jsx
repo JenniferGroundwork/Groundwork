@@ -821,7 +821,7 @@ export default function GroundworkHome() {
                 <span style={{ fontFamily: "'Playfair Display', serif", fontSize: 15, fontWeight: 600, color: IVORY }}>Groundwork Consult</span>
               </a>
               <p>Operational systems for founder-led businesses that have outgrown how they started.</p>
-              <small>Based in Canada &middot; groundworkconsult.ca</small>
+              <small>Based in Grey-Bruce, Ontario &middot; groundworkconsult.ca</small>
             </div>
             <div>
               <p className="footer-col-label">What We Build</p>
