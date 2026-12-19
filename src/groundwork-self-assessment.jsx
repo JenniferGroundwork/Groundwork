@@ -382,7 +382,7 @@ export default function SelfAssessment() {
           </p>
           <div style={{ background: "white", borderRadius: 12, padding: "28px 32px", marginBottom: 32, textAlign: "left", border: `1px solid ${LIGHT_TAN}` }}>
             <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-              {[["10 areas", "of your operation"], ["40 questions", "honest self-scoring"], ["~10 minutes", "to complete"], ["Clear output", "prioritized next steps"]].map(([val, desc]) => (
+              {[["10 areas", "of your operation"], ["40 questions", "honest self-scoring"], ["~5 minutes", "to complete"], ["Clear output", "prioritized next steps"]].map(([val, desc]) => (
                 <div key={val} style={{ flex: "1 1 120px" }}>
                   <div style={{ fontSize: 17, fontWeight: 700, color: DARK_MOCHA, marginBottom: 2 }}>{val}</div>
                   <div style={{ fontSize: 12, color: CAMEL_TEXT, fontFamily: "sans-serif" }}>{desc}</div>
