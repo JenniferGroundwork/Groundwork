@@ -735,7 +735,7 @@ export default function GroundworkHome() {
           </div>
           <div className="steps">
             {[
-              { num: "01", h3: "Self-Assessment", p: "Start with the free self-assessment. It takes about 15 minutes and gives you a scorecard of where things stand right away." },
+              { num: "01", h3: "Self-Assessment", p: "Start with the free self-assessment. It takes about 10 minutes and gives you a scorecard of where things stand right away." },
               { num: "02", h3: "Discovery Call", p: "Free, about 30 to 45 minutes. We talk through your results and how your business runs, and I'll tell you honestly if I think I can help in a meaningful way." },
               { num: "03", h3: "Your Outline", p: "After our call, I'll come back to you with what I heard and where I think we should go, along with a draft of what the finished pieces could look like. If your operation is bigger or more complex, we'll start with a Systems Walkthrough so I'm not guessing." },
               { num: "04", h3: "The Build", p: "If there's a fix worth making, you choose the build that fits. Builds are scoped and priced on their own, and are yours once they're handed over." }
