@@ -9,11 +9,15 @@ const DARK_MOCHA = "#3D2B1F";
 const TEAL = "#5B7B7A";
 const OLIVE = "#6B7A3C";
 const LIGHT_TAN = "#EDE8E0";
+const NA_GREY = "#8A7F74";
 
 const EMAILJS_SERVICE_ID = "service_cyqajke";
 const EMAILJS_TEMPLATE_ID = "template_aad5sz9";
 const EMAILJS_PUBLIC_KEY = "ddmCOCTdL-y8LI22-";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// "Doesn't apply" answers are stored as this value and left out of every score.
+const NA = "na";
 
 const areas = [
   {
@@ -22,7 +26,7 @@ const areas = [
     description: "The software, platforms, and tools your team uses daily.",
     questions: [
       "Our tools and software work well together. Information doesn't have to be entered twice.",
-      "We're using our tools to their full potential. We know what they're capable of and how to use them.",
+      "We know how to use the tools we already have in a way that actually supports how the business runs.",
       "Our systems still make sense for how we operate today (not just how we started).",
       "When someone is away, our tools and systems keep things moving without them.",
     ],
@@ -32,7 +36,7 @@ const areas = [
     title: "Data & Documentation",
     description: "Where your business knowledge lives and how it's shared.",
     questions: [
-      "Important information (logins, contracts, processes) is stored somewhere anyone can find it.",
+      "Important information (logins, contracts, processes) is stored somewhere the right people can find it when they need it.",
       "If a key team member left tomorrow, we could find what we need to keep running.",
       "Decisions and process changes are communicated clearly and/or documented.",
       "We don't rely on one person's memory or notebook to keep things on track.",
@@ -109,7 +113,7 @@ const areas = [
     title: "Growth Readiness",
     description: "Whether your business could handle more without breaking.",
     questions: [
-      "If revenue doubled next year, our systems and team could handle it.",
+      "We could take on more clients or jobs without me having to manually keep track of everything.",
       "There are no obvious bottlenecks that could become crises under pressure.",
       "Decisions don't stall because I'm the only one who can make them.",
       "I know what's holding the business back from growing.",
@@ -117,18 +121,18 @@ const areas = [
   },
   {
     id: 10,
-    title: "Owner Dependency & Exit Risk",
+    title: "Owner Dependency & Continuity",
     description: "How much the business depends on you personally to function.",
     questions: [
       "The business would keep running smoothly if I was unavailable for two weeks.",
       "There are no processes, relationships, or decisions that are exclusively mine.",
       "Client and vendor relationships belong to the business, not just to me personally.",
-      "If I wanted to step back or sell, the business could operate without me.",
+      "If I wanted to take real time off, bring on help, or eventually step back, the business could keep going without me.",
     ],
   },
 ];
 
-// Solo-specific overrides for areas 3 and 5. Used when the respondent
+// Solo-specific overrides for areas 3, 4 and 5. Used when the respondent
 // indicates they run the business alone (no contractors or team).
 // Same diagnostic intent as the team versions, reframed for a
 // business where there's no one else to have gaps or overlaps with.
@@ -139,8 +143,18 @@ const soloAreaOverrides = {
     questions: [
       "If you got sick for a week, the things only you know how to do would still get done, or could wait without anything breaking.",
       "When you take on a contractor or helper, it's genuinely clear what's theirs to handle versus what stays with you.",
-      "You're not the only person who could explain how your business actually runs, even if you're the only one running it.",
+      "The important parts of how your business runs are written down well enough that someone else could follow them.",
       "Nothing critical is 'figure it out when it comes up' - the important calls have an answer before you need it.",
+    ],
+  },
+  4: {
+    title: "Business Visibility",
+    description: "How clearly you can see what's going on in your business without holding all of it in your head.",
+    questions: [
+      "I know what's happening in my business day to day without having to keep it all in my head.",
+      "I can see what's booked, what's in progress, and what's still waiting on me in one place.",
+      "I usually catch problems while they're still small and easy to fix.",
+      "There's no part of the business I avoid looking at because I'm not sure what I'll find.",
     ],
   },
   5: {
@@ -159,8 +173,8 @@ const soloAreaOverrides = {
 // a contractor or two). Unlike soloAreaOverrides (which swaps a whole
 // area), these areas keep their original title, description, and most
 // questions - only specific questions that assumed multiple team members
-// get replaced. Keyed by area id, then by the index of the question being
-// replaced.
+// (or someone other than the owner making decisions) get replaced. Keyed
+// by area id, then by the index of the question being replaced.
 const soloQuestionOverrides = {
   2: {
     1: "If the person who knows this best was suddenly unavailable, we could still find what we need to keep running.",
@@ -173,19 +187,23 @@ const soloQuestionOverrides = {
     0: "Work goes to the right person on purpose, not just out of habit or convenience.",
     1: "There's a way to flag when you (or whoever's helping) are overloaded, before it becomes a problem.",
   },
+  9: {
+    2: "When things get busy, I don't become the bottleneck that holds everything else up.",
+  },
+  10: {
+    1: "The things only I can do are the things only I should be doing, and the rest could be handed off if I needed to.",
+  },
 };
 
 // Returns the area set to use for this respondent. businessSize is a
 // two-way fork: "solo" (just me, or me plus a contractor or two) gets
-// soloAreaOverrides swapped in for areas 3 and 5 - at that scale,
+// soloAreaOverrides swapped in for areas 3, 4 and 5 - at that scale,
 // responsibility isn't genuinely distributed yet, so the team-framed
-// questions about who-owns-what and team-wide alignment don't match
-// reality closely enough to feel like they apply. Only "team" (a real
-// team working alongside you) gets the original team-based questions
-// for those two areas. "solo" also gets soloQuestionOverrides applied -
-// individual questions in areas 2, 7, and 8 that assumed multiple team
-// members, swapped for wording that works whether it's just you or you
-// plus a contractor.
+// questions about who-owns-what, filtered information and team-wide
+// alignment don't match reality closely enough to feel like they apply.
+// Only "team" (a real team working alongside you) gets the original
+// team-based questions for those areas. "solo" also gets
+// soloQuestionOverrides applied.
 function getActiveAreas(businessSize) {
   const isTeam = businessSize === "team";
   return areas.map((a) => {
@@ -212,25 +230,36 @@ const ratings = [
 ];
 
 function getStatus(score) {
+  if (score === null) return { label: "Not scored", color: NA_GREY, bg: LIGHT_TAN };
   if (score <= 1.5) return { label: "Needs Attention", color: "#C0392B", bg: "#FDECEA" };
   if (score <= 2.5) return { label: "Work to Do", color: "#be6415", bg: "#FEF3E2" };
   if (score <= 3.2) return { label: "On Track", color: AMBER, bg: "#FEF9EC" };
   return { label: "Strong", color: OLIVE, bg: "#EFF4E8" };
 }
 
-async function sendResultsEmail({ toName, toEmail, overallScore, scorecard, priorities }) {
-  await window.emailjs.send(
-    EMAILJS_SERVICE_ID,
-    EMAILJS_TEMPLATE_ID,
-    {
-      to_name: toName,
-      to_email: toEmail,
-      overall_score: overallScore,
-      scorecard: scorecard,
-      priorities: priorities,
-    },
-    EMAILJS_PUBLIC_KEY
-  );
+// One description per score band, matching the getStatus thresholds.
+function getOverallSummary(score) {
+  if (score <= 1.5) {
+    return "A lot of your business is probably running on memory, workarounds, and you personally holding it together. That's really common when a business grows faster than the systems behind it, and it's also where a few changes tend to make the biggest difference.";
+  }
+  if (score <= 2.5) {
+    return "Some things are working well, and there are still important parts of how the business runs that depend on memory, manual follow-up, or one person remembering to do them.";
+  }
+  if (score <= 3.2) {
+    return "You've got a reasonably solid setup. The areas below are where things could run more consistently and take up less of your time.";
+  }
+  return "Your business has good foundations in place, so the next step is usually connecting the systems you already have, cutting out extra steps, and getting ready to take on more.";
+}
+
+const readinessOptions = [
+  { value: "ready", label: "Yes, I know what needs fixing and I'd like help putting it in place" },
+  { value: "unsure", label: "I know something isn't working, I'm just not sure what the fix is" },
+  { value: "exploring", label: "I'm looking into ways to make things run better" },
+  { value: "curious", label: "I mostly wanted to see where things stand" },
+];
+
+async function sendResultsEmail(params) {
+  await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, EMAILJS_PUBLIC_KEY);
 }
 
 export default function SelfAssessment() {
@@ -239,6 +268,9 @@ export default function SelfAssessment() {
   const [showResults, setShowResults] = useState(false);
   const [started, setStarted] = useState(false);
   const [businessSize, setBusinessSize] = useState(null); // null | "solo" | "team"
+
+  const [readiness, setReadiness] = useState(null);
+  const [frustration, setFrustration] = useState("");
 
   const [emailName, setEmailName] = useState("");
   const [emailAddress, setEmailAddress] = useState("");
@@ -255,39 +287,57 @@ export default function SelfAssessment() {
     setAnswers((prev) => ({ ...prev, [`${areaId}-${qIdx}`]: value }));
   }
 
+  // Average of the numeric answers only. Returns null if every question in
+  // the area was marked "Doesn't apply", so that area drops out of scoring.
   function getAreaScore(areaId) {
     const area = activeAreas.find((a) => a.id === areaId);
-    const vals = area.questions.map((_, i) => answers[`${areaId}-${i}`]).filter(Boolean);
+    const vals = area.questions
+      .map((_, i) => answers[`${areaId}-${i}`])
+      .filter((v) => typeof v === "number");
     if (!vals.length) return null;
     return vals.reduce((a, b) => a + b, 0) / vals.length;
   }
 
   function areaComplete(areaId) {
     const area = activeAreas.find((a) => a.id === areaId);
-    return area.questions.every((_, i) => answers[`${areaId}-${i}`]);
+    return area.questions.every((_, i) => answers[`${areaId}-${i}`] !== undefined);
   }
 
   const allComplete = activeAreas.every((a) => areaComplete(a.id));
 
-  const sortedAreas = [...activeAreas].sort((a, b) => {
-    const sa = getAreaScore(a.id) || 4;
-    const sb = getAreaScore(b.id) || 4;
-    return sa - sb;
-  });
+  const scoredAreas = activeAreas.filter((a) => getAreaScore(a.id) !== null);
+
+  const sortedAreas = [...scoredAreas].sort((a, b) => getAreaScore(a.id) - getAreaScore(b.id));
+
+  function getOverallScore() {
+    if (!scoredAreas.length) return 0;
+    return scoredAreas.reduce((acc, a) => acc + getAreaScore(a.id), 0) / scoredAreas.length;
+  }
+
+  // Mirrors the three outcomes of the Systems Walkthrough:
+  // broad gaps -> a build, contained gaps -> a self-serve tool, solid -> no fix needed right now.
+  function getRoute() {
+    const weakCount = scoredAreas.filter((a) => getAreaScore(a.id) <= 2.5).length;
+    if (weakCount >= 4) return "broad";
+    if (weakCount >= 1) return "narrow";
+    return "solid";
+  }
 
   function buildScorecard() {
-  return activeAreas.map((area) => {
-    const score = getAreaScore(area.id) || 0;
-    const status = getStatus(score);
-    return `${area.title}: ${score.toFixed(1)} / 4.0   ${status.label}`;
-  }).join("\n");
-}
+    return activeAreas.map((area) => {
+      const score = getAreaScore(area.id);
+      const status = getStatus(score);
+      return score === null
+        ? `${area.title}: Not scored (marked as not applicable)`
+        : `${area.title}: ${score.toFixed(1)} / 4.0   ${status.label}`;
+    }).join("\n");
+  }
 
-function buildPriorities() {
-  return sortedAreas.slice(0, 3)
-    .map((a, i) => `${i + 1}.  ${a.title}`)
-    .join("\n");
-}
+  function buildPriorities() {
+    return sortedAreas.slice(0, 3)
+      .map((a, i) => `${i + 1}.  ${a.title}`)
+      .join("\n");
+  }
 
   async function handleSendEmail() {
     if (!emailName.trim() || !emailAddress.trim()) return;
@@ -301,18 +351,18 @@ function buildPriorities() {
       return;
     }
     setEmailError("");
-    const overallScore = (activeAreas.reduce((acc, a) => acc + (getAreaScore(a.id) || 0), 0) / activeAreas.length).toFixed(1);
-    const scorecard = buildScorecard();
-const priorities = buildPriorities();
 
     setEmailStatus("sending");
     try {
       await sendResultsEmail({
-        toName: emailName.trim(),
-        toEmail: emailAddress.trim(),
-        overallScore,
-        scorecard,
-        priorities,
+        to_name: emailName.trim(),
+        to_email: emailAddress.trim(),
+        overall_score: getOverallScore().toFixed(1),
+        scorecard: buildScorecard(),
+        priorities: buildPriorities(),
+        business_size: businessSize === "team" ? "Team" : "Solo / small",
+        readiness: readinessOptions.find((o) => o.value === readiness)?.label || "Not answered",
+        frustration: frustration.trim() || "Not answered",
       });
       setEmailStatus("sent");
     } catch {
@@ -328,12 +378,11 @@ const priorities = buildPriorities();
           <h1 style={{ fontSize: 38, color: DARK_MOCHA, margin: "0 0 12px", lineHeight: 1.2, fontWeight: 700 }}>The Operational<br />Self-Assessment</h1>
           <div style={{ width: 48, height: 3, background: AMBER, margin: "0 auto 24px" }} />
           <p style={{ fontSize: 16, color: MOCHA, lineHeight: 1.7, marginBottom: 32, fontFamily: "sans-serif" }}>
-            You know that something isn't working, but you're not sure what?
-            <br />This assessment helps you see exactly where the issues are, and what to fix first.
+            If you know something isn't working in your business and you're not sure what, this assessment will help you see where things are getting stuck and where to start.
           </p>
           <div style={{ background: "white", borderRadius: 12, padding: "28px 32px", marginBottom: 32, textAlign: "left", border: `1px solid ${LIGHT_TAN}` }}>
             <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-              {[["10 areas", "of your operation"], ["40 questions", "honest self-scoring"], ["~15 minutes", "to complete"], ["Clear output", "prioritized next steps"]].map(([val, desc]) => (
+              {[["10 areas", "of your operation"], ["40 questions", "honest self-scoring"], ["~10 minutes", "to complete"], ["Clear output", "prioritized next steps"]].map(([val, desc]) => (
                 <div key={val} style={{ flex: "1 1 120px" }}>
                   <div style={{ fontSize: 17, fontWeight: 700, color: DARK_MOCHA, marginBottom: 2 }}>{val}</div>
                   <div style={{ fontSize: 12, color: CAMEL_TEXT, fontFamily: "sans-serif" }}>{desc}</div>
@@ -342,7 +391,7 @@ const priorities = buildPriorities();
             </div>
           </div>
           <p style={{ fontSize: 13, color: CAMEL_TEXT, marginBottom: 28, fontFamily: "sans-serif", fontStyle: "italic" }}>
-            This self-assessment asks you to be honest and reflective of where you and your business stand. The more accurate you are, the more useful your results will be.
+            This self-assessment asks you to be honest and reflective of where you and your business stand. The more accurate you are, the more useful your results will be. If a question doesn't fit how your business works, you can mark it as not applicable.
           </p>
           <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 28, textAlign: "left", border: `1px solid ${LIGHT_TAN}` }}>
             <p style={{ fontSize: 14, color: DARK_MOCHA, fontWeight: 600, margin: "0 0 14px", fontFamily: "sans-serif" }}>Before we start, how does your business run day to day?</p>
@@ -382,9 +431,27 @@ const priorities = buildPriorities();
   }
 
   if (showResults) {
-    const overallScore = activeAreas.reduce((acc, a) => acc + (getAreaScore(a.id) || 0), 0) / activeAreas.length;
+    const overallScore = getOverallScore();
     const weakest = sortedAreas.slice(0, 3);
-    const strongest = sortedAreas.slice(-2).reverse();
+    // Only show strengths that aren't already listed as priorities.
+    const strongest = sortedAreas.slice(3).slice(-2).reverse();
+    const route = getRoute();
+    const isSolo = businessSize !== "team";
+
+    const wantsHelp = readiness === "ready" || readiness === "unsure";
+    const browsing = readiness === "exploring" || readiness === "curious";
+    const callFirst = wantsHelp || (!browsing && route !== "narrow");
+
+    const ctaCopy = {
+      broad: isSolo
+        ? "Your answers point to gaps across several parts of the business, which usually means a lot of it is still living in your head. That's what the Foundations Build is for. If you'd like help sorting it out, book a discovery call and we'll talk through your results. I'll follow up with a written outline of what I'd recommend and next steps."
+        : "Your answers point to gaps across several parts of the business. If you'd like help sorting it out, book a discovery call and we'll talk through your results. I'll follow up with a written outline of build recommendations and next steps.",
+      narrow: "Your gaps are mostly contained to one or two areas, so you might not need a full build. One of the self-serve tools could be enough to get things moving, and if you'd rather talk it through, you can still book a discovery call.",
+      solid: "Your business is in good shape right now. If you'd like to look at connecting your systems or getting ready to take on more work, I'm happy to talk it through.",
+    }[route];
+
+    const primaryBtn = { display: "inline-block", background: AMBER, color: "white", borderRadius: 8, padding: "14px 36px", fontSize: 15, textDecoration: "none", fontWeight: 600, letterSpacing: "0.03em" };
+    const secondaryBtn = { display: "inline-block", background: "transparent", color: IVORY, border: `1.5px solid rgba(245,240,232,0.4)`, borderRadius: 8, padding: "14px 36px", fontSize: 15, textDecoration: "none", fontWeight: 600, letterSpacing: "0.03em" };
 
     return (
       <div style={{ minHeight: "100vh", background: IVORY, fontFamily: "sans-serif", padding: "40px 20px" }}>
@@ -397,18 +464,19 @@ const priorities = buildPriorities();
           </div>
 
           {/* Overall score */}
-          <div style={{ background: DARK_MOCHA, borderRadius: 12, padding: "28px 32px", marginBottom: 24, display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}>
-            <div style={{ textAlign: "center", minWidth: 100 }}>
-              <div style={{ fontSize: 36, fontWeight: 700, color: IVORY, fontFamily: "Georgia, serif", lineHeight: 1 }}>{overallScore.toFixed(1)}</div>
-              <div style={{ fontSize: 11, color: AMBER, letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4 }}>out of 4.0</div>
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 18, color: IVORY, fontFamily: "Georgia, serif", marginBottom: 6 }}>Overall Operational Score</div>
-              <div style={{ fontSize: 14, color: CAMEL, lineHeight: 1.6 }}>
-                {overallScore < 2 ? "Your business has significant operational gaps that are likely costing you time and money every day. The good news: clear priorities will make a real difference quickly." :
-                  overallScore < 3 ? "Your business has some solid foundations but there are clear areas where things are breaking down. Targeted improvements will have an immediate impact." :
-                    "Your business is running reasonably well operationally. The areas below show where focused attention will take you from good to great."}
+          <div style={{ background: DARK_MOCHA, borderRadius: 12, padding: "28px 32px", marginBottom: 24 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}>
+              <div style={{ textAlign: "center", minWidth: 100 }}>
+                <div style={{ fontSize: 36, fontWeight: 700, color: IVORY, fontFamily: "Georgia, serif", lineHeight: 1 }}>{overallScore.toFixed(1)}</div>
+                <div style={{ fontSize: 11, color: AMBER, letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 4 }}>out of 4.0</div>
               </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 18, color: IVORY, fontFamily: "Georgia, serif", marginBottom: 6 }}>Overall Operational Score</div>
+                <div style={{ fontSize: 14, color: CAMEL, lineHeight: 1.6 }}>{getOverallSummary(overallScore)}</div>
+              </div>
+            </div>
+            <div style={{ fontSize: 12, color: CAMEL, marginTop: 16, fontStyle: "italic" }}>
+              These results are based on your own answers, so think of them as a starting point for a conversation rather than a formal audit.
             </div>
           </div>
 
@@ -416,9 +484,9 @@ const priorities = buildPriorities();
           <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
             <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 20px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Scorecard by Area</h2>
             {activeAreas.map((area) => {
-              const score = getAreaScore(area.id) || 0;
+              const score = getAreaScore(area.id);
               const status = getStatus(score);
-              const pct = (score / 4) * 100;
+              const pct = score === null ? 0 : (score / 4) * 100;
               return (
                 <div key={area.id} style={{ marginBottom: 16 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
@@ -434,44 +502,81 @@ const priorities = buildPriorities();
           </div>
 
           {/* Top priorities */}
-          <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
-            <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Your Top 3 Priorities</h2>
-            <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 20px" }}>Start here. These areas will have the most immediate impact.</p>
-            {weakest.map((area, i) => {
-              const score = getAreaScore(area.id) || 0;
-              const status = getStatus(score);
-              return (
-                <div key={area.id} style={{ display: "flex", gap: 16, marginBottom: 16, padding: "16px", background: status.bg, borderRadius: 8, borderLeft: `4px solid ${status.color}`, textAlign: "left" }}>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: status.color, fontFamily: "Georgia, serif", minWidth: 28 }}>{i + 1}</div>
-                  <div>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: DARK_MOCHA, marginBottom: 4 }}>{area.title}</div>
-                    <div style={{ fontSize: 13, color: MOCHA, lineHeight: 1.6 }}>{area.description}</div>
-                    <div style={{ fontSize: 12, color: status.color, marginTop: 6, fontWeight: 600 }}>Score: {score.toFixed(1)} / 4.0</div>
+          {weakest.length > 0 && (
+            <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
+              <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Where to Start Looking</h2>
+              <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 20px" }}>These are your lowest-scoring areas, which is usually the best place to start. What matters most right now might still be something else, and that's worth talking through.</p>
+              {weakest.map((area, i) => {
+                const score = getAreaScore(area.id);
+                const status = getStatus(score);
+                return (
+                  <div key={area.id} style={{ display: "flex", gap: 16, marginBottom: 16, padding: "16px", background: status.bg, borderRadius: 8, borderLeft: `4px solid ${status.color}`, textAlign: "left" }}>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: status.color, fontFamily: "Georgia, serif", minWidth: 28 }}>{i + 1}</div>
+                    <div>
+                      <div style={{ fontSize: 15, fontWeight: 700, color: DARK_MOCHA, marginBottom: 4 }}>{area.title}</div>
+                      <div style={{ fontSize: 13, color: MOCHA, lineHeight: 1.6 }}>{area.description}</div>
+                      <div style={{ fontSize: 12, color: status.color, marginTop: 6, fontWeight: 600 }}>Score: {score.toFixed(1)} / 4.0</div>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
 
           {/* Strengths */}
-          <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 32, border: `1px solid ${LIGHT_TAN}` }}>
-            <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Where You're Strong</h2>
-            <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 16px" }}>These areas are working. Protect them as you make changes elsewhere.</p>
-            {strongest.map((area) => {
-              const score = getAreaScore(area.id) || 0;
-              return (
-                <div key={area.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "#EFF4E8", borderRadius: 8, marginBottom: 8, borderLeft: `4px solid ${OLIVE}` }}>
-                  <span style={{ fontSize: 14, color: DARK_MOCHA, fontWeight: 600 }}>{area.title}</span>
-                  <span style={{ fontSize: 13, color: OLIVE, fontWeight: 700 }}>{score.toFixed(1)} / 4.0</span>
-                </div>
-              );
-            })}
+          {strongest.length > 0 && (
+            <div style={{ background: "white", borderRadius: 12, padding: "24px 28px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
+              <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Where You're Strong</h2>
+              <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 16px" }}>These areas are working. Protect them as you make changes elsewhere.</p>
+              {strongest.map((area) => {
+                const score = getAreaScore(area.id);
+                return (
+                  <div key={area.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "#EFF4E8", borderRadius: 8, marginBottom: 8, borderLeft: `4px solid ${OLIVE}` }}>
+                    <span style={{ fontSize: 14, color: DARK_MOCHA, fontWeight: 600 }}>{area.title}</span>
+                    <span style={{ fontSize: 13, color: OLIVE, fontWeight: 700 }}>{score.toFixed(1)} / 4.0</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Readiness + biggest frustration */}
+          <div style={{ background: "white", borderRadius: 12, padding: "28px 32px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
+            <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 16px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Would you like help with any of this?</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
+              {readinessOptions.map((opt) => (
+                <button
+                  key={opt.value}
+                  onClick={() => setReadiness(opt.value)}
+                  style={{
+                    textAlign: "left", padding: "12px 16px", borderRadius: 8, cursor: "pointer", fontSize: 14, fontFamily: "sans-serif", fontWeight: 600,
+                    border: `2px solid ${readiness === opt.value ? MOCHA : LIGHT_TAN}`,
+                    background: readiness === opt.value ? MOCHA : "white",
+                    color: readiness === opt.value ? IVORY : DARK_MOCHA,
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <label htmlFor="frustration" style={{ display: "block", fontSize: 14, color: DARK_MOCHA, fontWeight: 600, marginBottom: 6 }}>
+              What's taking up the most time or causing the most frustration in your business right now? <span style={{ fontWeight: 400, color: CAMEL_TEXT }}>(optional)</span>
+            </label>
+            <p style={{ fontSize: 12, color: CAMEL_TEXT, margin: "0 0 10px" }}>Your answer is included with your results if you email them below.</p>
+            <textarea
+              id="frustration"
+              maxLength={1000}
+              rows={4}
+              value={frustration}
+              onChange={(e) => setFrustration(e.target.value)}
+              style={{ width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 8, border: `1px solid ${LIGHT_TAN}`, fontSize: 14, fontFamily: "sans-serif", color: DARK_MOCHA, outline: "none", background: IVORY, resize: "vertical" }}
+            />
           </div>
 
           {/* Email capture */}
           <div style={{ background: "white", borderRadius: 12, padding: "28px 32px", marginBottom: 24, border: `1px solid ${LIGHT_TAN}` }}>
-            <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Send these results to yourself</h2>
-            <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 20px" }}>We'll email you a copy of your full scorecard if you'd like to discuss on a future call.</p>
+            <h2 style={{ fontSize: 16, color: DARK_MOCHA, margin: "0 0 6px", fontFamily: "Georgia, serif", fontWeight: 700 }}>Email yourself a copy</h2>
+            <p style={{ fontSize: 13, color: CAMEL_TEXT, margin: "0 0 20px" }}>Get your full scorecard in your inbox so you can come back to it, or bring it with you if we end up talking.</p>
 
             {emailStatus === "sent" ? (
               <p style={{ fontSize: 14, color: OLIVE, fontWeight: 600 }}>Sent! Check your inbox. Reach out to jennifer@groundworkconsult.ca if you don't see it within a few minutes.</p>
@@ -526,10 +631,10 @@ const priorities = buildPriorities();
                   {emailStatus === "sending" ? "Sending..." : "Email my results"}
                 </button>
                 {emailStatus === "error" && (
-                  <p role="alert" style={{ fontSize: 13, color: "#C0392B", margin: 0 }}>Something went wrong. Try again or reach out to jennifer@groundworkconsult.ca.</p>
+                  <p role="alert" style={{ fontSize: 13, color: "#C0392B", margin: 0 }}>Something went wrong and your results weren't sent. Your answers are still here, so you can try again, or reach out to jennifer@groundworkconsult.ca.</p>
                 )}
                 <p style={{ fontSize: 12, color: CAMEL_TEXT, margin: 0 }}>
-                  We'll only use your email to send your results and follow up if you ask me to. <a href="/privacy" style={{ color: MOCHA }}>Privacy policy</a>
+                  Your email is only used to send your results, and I'll only follow up if you ask me to. You won't be added to a mailing list. <a href="/privacy" style={{ color: MOCHA }}>Privacy policy</a>
                 </p>
               </div>
             )}
@@ -538,16 +643,23 @@ const priorities = buildPriorities();
           {/* CTA */}
           <div style={{ background: MOCHA, borderRadius: 12, padding: "32px", textAlign: "center" }}>
             <h2 style={{ fontSize: 22, color: IVORY, margin: "0 0 12px", fontFamily: "Georgia, serif" }}>What's next</h2>
-            <p style={{ color: CAMEL, fontSize: 14, margin: "0 0 24px", lineHeight: 1.7 }}>
-              If you could use some help fixing what's broken, book a discovery call and we'll talk through your results. I'll follow up with a written outline of build recommendations and/or next steps.
-            </p>
+            <p style={{ color: CAMEL, fontSize: 14, margin: "0 0 24px", lineHeight: 1.7 }}>{ctaCopy}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/book" style={{ display: "inline-block", background: AMBER, color: "white", borderRadius: 8, padding: "14px 36px", fontSize: 15, textDecoration: "none", fontWeight: 600, letterSpacing: "0.03em" }}>
-                Book a Discovery Call
-              </a>
-              <a href="mailto:jennifer@groundworkconsult.ca" style={{ display: "inline-block", background: "transparent", color: IVORY, border: `1.5px solid rgba(245,240,232,0.4)`, borderRadius: 8, padding: "14px 36px", fontSize: 15, textDecoration: "none", fontWeight: 600, letterSpacing: "0.03em" }}>
-                Send an Email
-              </a>
+              {callFirst ? (
+                <>
+                  <a href="/book" style={primaryBtn}>Book a Discovery Call</a>
+                  {route === "broad" ? (
+                    <a href="mailto:jennifer@groundworkconsult.ca" style={secondaryBtn}>Send an Email</a>
+                  ) : (
+                    <a href="/tools" style={secondaryBtn}>Browse the Tools</a>
+                  )}
+                </>
+              ) : (
+                <>
+                  <a href="/tools" style={primaryBtn}>Browse the Tools</a>
+                  <a href="/book" style={secondaryBtn}>Book a Discovery Call</a>
+                </>
+              )}
             </div>
             <div style={{ marginTop: 16, fontSize: 12, color: CAMEL }}>jennifer@groundworkconsult.ca · groundworkconsult.ca</div>
           </div>
@@ -604,9 +716,13 @@ const priorities = buildPriorities();
           {ratings.map((r) => (
             <div key={r.value} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: MOCHA }}>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: r.color }} />
-              <span>{r.value} — {r.label}</span>
+              <span>{r.value} - {r.label}</span>
             </div>
           ))}
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: MOCHA }}>
+            <div style={{ width: 12, height: 12, borderRadius: "50%", background: NA_GREY }} />
+            <span>N/A - Doesn't apply to my business</span>
+          </div>
         </div>
 
         {/* Questions */}
@@ -627,6 +743,13 @@ const priorities = buildPriorities();
                       {r.value}
                     </button>
                   ))}
+                  <button onClick={() => setAnswer(area.id, i, NA)} aria-label="Doesn't apply" style={{
+                    flex: 1, padding: "10px 4px", borderRadius: 8, border: `2px solid ${selected === NA ? NA_GREY : LIGHT_TAN}`,
+                    background: selected === NA ? NA_GREY : "white", color: selected === NA ? "white" : CAMEL_TEXT,
+                    cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.15s",
+                  }}>
+                    N/A
+                  </button>
                 </div>
               </div>
             );
